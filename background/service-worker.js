@@ -28,12 +28,22 @@ async function handleRunAudit(tabId, url) {
   const origin = extractOrigin(url);
   if (!origin) return { ok: false, error: 'Cannot determine page origin.' };
 
-  // Request DOM data from the content script
+  // Request host permission for this origin if not already granted.
+  // This replaces the broad <all_urls> host_permission — access is granted
+  // per-site, on demand, triggered by an explicit user action.
+  const originPattern = origin + '/*';
+  const alreadyGranted = await chrome.permissions.contains({ origins: [originPattern] });
+  if (!alreadyGranted) {
+    const granted = await chrome.permissions.request({ origins: [originPattern] });
+    if (!granted) {
+      return { ok: false, error: 'Permission denied. GetAgentReady needs access to this site to run network checks.' };
+    }
+  }
+
+  // Get DOM data — inject content script on demand if not already present.
   let domData;
   try {
-    const response = await sendToContentScript(tabId, { type: 'GET_DOM_DATA' });
-    if (!response || !response.ok) throw new Error(response?.error || 'No response from content script');
-    domData = response.data;
+    domData = await getDomData(tabId);
   } catch (err) {
     return { ok: false, error: `Content script error: ${err.message}` };
   }
@@ -78,6 +88,26 @@ async function getCachedResult(tabId) {
 function updateBadge(tabId, score, band) {
   chrome.action.setBadgeText({ text: String(score), tabId });
   chrome.action.setBadgeBackgroundColor({ color: band.color, tabId });
+}
+
+// Inject content script on demand if not already present, then request DOM data.
+async function getDomData(tabId) {
+  // Try the already-running content script first.
+  try {
+    const response = await sendToContentScript(tabId, { type: 'GET_DOM_DATA' });
+    if (response?.ok) return response.data;
+  } catch (_) {
+    // Content script not present yet — inject it below.
+  }
+
+  await chrome.scripting.executeScript({
+    target: { tabId },
+    files: ['content/content-script.js'],
+  });
+
+  const response = await sendToContentScript(tabId, { type: 'GET_DOM_DATA' });
+  if (!response?.ok) throw new Error(response?.error || 'No response from content script');
+  return response.data;
 }
 
 function sendToContentScript(tabId, message) {
