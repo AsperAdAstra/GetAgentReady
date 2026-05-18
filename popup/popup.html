@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GetAgentReady</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="dot"></div>
+    GetAgentReady
+  </div>
+  <span class="hostname" id="hostname">—</span>
+  <button class="btn-run" id="btn-run">Run Audit</button>
+</div>
+
+<div id="main-content">
+  <div class="state-empty">
+    <div class="icon">🤖</div>
+    <p>Click <strong>Run Audit</strong> to check this page's AI agent compatibility.</p>
+  </div>
+</div>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

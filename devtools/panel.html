@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GetAgentReady</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-dot"></div>
+      <span class="brand-name">GetAgentReady</span>
+      <span class="hostname" id="hostname">—</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="score-display" id="topbar-score"></span>
+      <button class="btn-run" id="btn-run">Run Audit</button>
+      <button class="btn-secondary" id="btn-export-json" disabled>Export JSON</button>
+      <button class="btn-secondary" id="btn-export-html" disabled>Export HTML</button>
+    </div>
+  </div>
+
+  <!-- Score overview -->
+  <div class="overview" id="overview" style="display:none">
+    <div class="overview-left">
+      <div class="ring-container">
+        <svg class="ring-svg" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="ring-fg" id="ring-fg" cx="40" cy="40" r="32"
+            stroke-dasharray="201" stroke-dashoffset="201"/>
+        </svg>
+        <div class="ring-inner">
+          <span class="score-num" id="score-num">—</span>
+          <span class="score-band-label" id="score-band">—</span>
+          <span class="score-delta" id="score-delta"></span>
+        </div>
+      </div>
+      <div class="issue-counts" id="issue-counts"></div>
+    </div>
+    <div class="domain-bars" id="domain-bars"></div>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar" id="filter-bar" style="display:none">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="fail">
+      <span class="dot dot-fail"></span> Failures <span class="filter-count" id="count-fail">0</span>
+    </button>
+    <button class="filter-btn" data-filter="warn">
+      <span class="dot dot-warn"></span> Warnings <span class="filter-count" id="count-warn">0</span>
+    </button>
+    <button class="filter-btn" data-filter="pass">
+      <span class="dot dot-pass"></span> Passed <span class="filter-count" id="count-pass">0</span>
+    </button>
+    <button class="filter-btn" data-filter="na">
+      <span class="dot dot-na"></span> N/A <span class="filter-count" id="count-na">0</span>
+    </button>
+    <div class="filter-spacer"></div>
+    <span class="check-count" id="check-count"></span>
+  </div>
+
+  <!-- Main content: empty / loading / results -->
+  <div class="main" id="main">
+    <div class="state-empty" id="state-empty">
+      <div class="empty-icon">🤖</div>
+      <p>Click <strong>Run Audit</strong> to analyse this page's AI agent compatibility.</p>
+    </div>
+    <div class="state-loading" id="state-loading" style="display:none">
+      <div class="spinner"></div>
+      <p>Running audit…</p>
+    </div>
+    <div class="state-error" id="state-error" style="display:none"></div>
+    <div class="results" id="results" style="display:none"></div>
+  </div>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

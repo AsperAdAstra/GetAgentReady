@@ -1,0 +1,24 @@
+dist/
+*.zip
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if tooling is ever added)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Chrome extension build artefacts
+*.crx
+*.pem
+
+# Store assets are tracked but not shipped in the zip — keep them in the repo
+# store-assets/
